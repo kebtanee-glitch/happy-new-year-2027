@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 · For My Princess ♥</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #49202d, #160b12 65%, #080609);
+  color: #f8e9d9;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+  position: relative;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.year-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid rgba(231, 182, 155, 0.55);
+  border-radius: 999px;
+  color: #f2cfa9;
+  letter-spacing: 3px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  background: rgba(22, 11, 18, 0.55);
+}
+
+.subtitle {
+  color: #d5ad91;
+  letter-spacing: 4px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(34px, 8.5vw, 54px);
+  font-weight: normal;
+  margin-bottom: 10px;
+  text-shadow: 0 0 24px rgba(231, 182, 155, 0.22);
+}
+
+.description {
+  font-style: italic;
+  color: #d9b6ac;
+  margin-bottom: 38px;
+}
+
+.envelope-area {
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: min(85vw, 350px);
+  height: 205px;
+  background: #76223f;
+  border: 1px solid #c88d8d;
+  cursor: pointer;
+  box-shadow: 0 20px 60px #0009;
+  will-change: transform;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(32deg, transparent 49.5%, #a64b61 50%, transparent 50.5%),
+    linear-gradient(-32deg, transparent 49.5%, #682039 50%, transparent 50.5%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  background: #a34860;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.85s ease 0.22s;
+  z-index: 5;
+}
+
+/* Sceau de cire qui se brise */
+.seal {
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%) scale(1) rotate(0deg);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0c4ab, #9a2f52 62%, #631932);
+  border: 1px solid #e9c3a6;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 4px rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  color: #fff3e6;
+  z-index: 6;
+  overflow: hidden;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.seal::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(115deg, transparent 47%, rgba(25, 8, 14, 0.9) 49%, rgba(25, 8, 14, 0.9) 51%, transparent 53%);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.18s ease, transform 0.3s ease;
+}
+
+.envelope.open .seal {
+  transform: translateX(-50%) scale(1.25) rotate(-18deg);
+  opacity: 0;
+}
+
+.envelope.open .seal::after {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.paper {
+  position: absolute;
+  width: 85%;
+  height: 155px;
+  left: 7.5%;
+  bottom: 10px;
+  background: #f8eadb;
+  color: #542c38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-style: italic;
+  box-shadow: 0 0 15px #0004;
+  transition: transform 0.85s ease 0.35s;
+  z-index: 2;
+}
+
+.paper span {
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .paper {
+  transform: translateY(-125px);
+}
+
+.instruction {
+  margin-top: 20px;
+  color: #c9a18f;
+  letter-spacing: 3px;
+  font: 10px Arial, sans-serif;
+}
+
+.letter {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.85s, transform 0.85s;
+}
+
+.letter.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  max-height: 2000px;
+  margin-top: 35px;
+}
+
+.letter-content {
+  background: linear-gradient(145deg, #f8eadb, #e8d1ba);
+  color: #492630;
+  padding: 35px 25px;
+  text-align: left;
+  border: 1px solid #d7b58e;
+  box-shadow: 0 20px 60px #0009;
+  line-height: 1.8;
+  position: relative;
+  min-height: 260px;
+}
+
+.letter-content:before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #c6a17f;
+  pointer-events: none;
+}
+
+.letter-flower {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  opacity: 0.9;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(145, 51, 78, 0.25));
+  z-index: 2;
+}
+
+#typed-letter {
+  position: relative;
+  z-index: 1;
+}
+
+.letter-content p {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.to {
+  color: #91465a;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding-right: 48px;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+  color: #91334e;
+  font-size: 21px;
+  margin-top: 25px;
+}
+
+.ps {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed #c6a17f;
+  font-style: italic;
+  font-size: 14px;
+  color: #6b3d4a;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #91334e;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+button {
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+.controls {
+  margin-top: 25px;
+}
+
+.control-btn {
+  background: rgba(22, 11, 18, 0.55);
+  color: #e7cbb7;
+  border: 1px solid #b98c77;
+  border-radius: 30px;
+  padding: 12px 18px;
+  letter-spacing: 2px;
+  font-size: 10px;
+  margin: 5px;
+  transition: transform 0.25s, background 0.25s;
+}
+
+.control-btn:hover {
+  background: rgba(118, 34, 63, 0.7);
+  transform: translateY(-1px);
+}
+
+.wish-btn {
+  background: rgba(145, 51, 78, 0.55);
+  border-color: #e7b69b;
+  color: #fff3e6;
+}
+
+/* Encadré One Wish for Us */
+.wish-box {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-8px);
+  margin-top: 0;
+  padding: 0 22px;
+  background: linear-gradient(145deg, rgba(118, 34, 63, 0.45), rgba(22, 11, 18, 0.82));
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: #f8e9d9;
+  transition: max-height 0.7s ease, opacity 0.6s ease, transform 0.6s ease, margin-top 0.6s ease, padding 0.6s ease, border-color 0.6s ease;
+}
+
+.wish-box.show {
+  max-height: 260px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-color: rgba(231, 182, 155, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.wish-label {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #e7b69b;
+  margin-bottom: 10px;
+}
+
+.wish-text {
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #fff3e6;
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  color: #c96b83;
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 8;
+  will-change: transform, opacity;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 35px;
+  color: #987c7b;
+  letter-spacing: 3px;
+  font: 10px Arial, sans-serif;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+  <div class="year-badge">Happy New Year 2027 ✦</div>
+
+  <div class="subtitle">
+    A new chapter, just for you
+  </div>
+
+  <h1>For my princess</h1>
+
+  <p class="description">
+    May 2027 bring you peace, success, and all the happiness you deserve.
+  </p>
+
+  <div class="envelope-area">
+    <div class="envelope" id="envelope">
+      <div class="paper">
+        2027 · A letter from my heart
+        <span>♥</span>
+      </div>
+      <div class="flap"></div>
+      <div class="envelope-front"></div>
+      <div class="seal">♥</div>
+    </div>
+  </div>
+
+  <div class="instruction" id="instruction">
+    TAP THE ENVELOPE TO OPEN YOUR LETTER
+  </div>
+
+  <section class="letter" id="letter">
+
+    <div class="letter-content">
+      <svg class="letter-flower" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 32C22 18 22 8 32 6C42 8 42 18 32 32Z" fill="#a64b61"/>
+        <path d="M32 32C46 22 56 22 58 32C56 42 46 42 32 32Z" fill="#91334e"/>
+        <path d="M32 32C42 46 42 56 32 58C22 56 22 46 32 32Z" fill="#a64b61"/>
+        <path d="M32 32C18 42 8 42 6 32C8 22 18 22 32 32Z" fill="#91334e"/>
+        <path d="M32 32C22 22 14 14 14 10C18 10 26 18 32 32Z" fill="#c96b83" opacity="0.85"/>
+        <path d="M32 32C42 22 50 14 54 14C54 18 46 26 32 32Z" fill="#c96b83" opacity="0.85"/>
+        <path d="M32 32C42 42 50 50 50 54C46 54 38 46 32 32Z" fill="#c96b83" opacity="0.85"/>
+        <path d="M32 32C22 42 14 50 10 50C10 46 18 38 32 32Z" fill="#c96b83" opacity="0.85"/>
+        <circle cx="32" cy="32" r="7" fill="#e7b69b" stroke="#91334e" stroke-width="1.5"/>
+      </svg>
+      <div id="typed-letter"></div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn wish-btn" id="wish-btn">
+        ♥ ONE WISH FOR US
+      </button>
+
+      <button class="control-btn" id="fireworks-btn">
+        ✦ FIREWORKS
+      </button>
+
+      <button class="control-btn" id="skip-btn">
+        » SHOW ALL
+      </button>
+
+      <button class="control-btn" id="replay-btn">
+        ↺ REPLAY
+      </button>
+
+      <button class="control-btn" id="music-btn">
+        ♪ PLAY
+      </button>
+    </div>
+
+    <div class="wish-box" id="wish-box">
+      <div class="wish-label">My One Wish for 2027 ✦</div>
+      <p class="wish-text">
+        “To celebrate our wedding, begin our forever together, and build a home filled with love, peace, and laughter. ♥”
+      </p>
+    </div>
+
+  </section>
+
+  <div class="footer">
+    NEW YEAR 2027 · MADE WITH LOVE
+  </div>
+
+</div>
+
+<script>
+// --- LETTER TEXT (EDITABLE HERE) ---
+const letterBlocks = [
+  { tag: "div", className: "to", text: "Happy New Year 2027, Djalila..." },
+  { tag: "p", text: "Wishing you a wonderful New Year 2027 filled with genuine happiness, peace of mind, and the quiet magic of sharing life together." },
+  { tag: "p", text: "May this new year bring you great success in every project you start, bright opportunities, and the joy of watching your dreams come true." },
+  { tag: "p", text: "May 2027 also be a year of abundance, prosperity, and lasting wealth — in health, in work, and in every blessing that helps us build our future." },
+  { tag: "p", text: "Whatever tomorrow holds, you will never walk alone. I am yours in every silence, every triumph, and every heartbeat — holding you close and loving you deeper than words can ever say." },
+  { tag: "div", className: "signature", text: "Forever yours Elias, Happy New Year 2027. ♥" },
+  { tag: "div", className: "ps", text: "P.S. : Tonight, I just want to see you smile. I love you more than you think." }
+];
+
+// --- TYPEWRITER EFFECT (SMOOTH) ---
+const typedContainer = document.getElementById("typed-letter");
+let typingTimers = [];
+let isTypingDone = false;
+
+function clearTypingTimers() {
+  typingTimers.forEach(t => clearTimeout(t));
+  typingTimers = [];
+}
+
+function renderFullLetter() {
+  clearTypingTimers();
+  typedContainer.innerHTML = "";
+  letterBlocks.forEach(block => {
+    const el = document.createElement(block.tag);
+    if (block.className) el.className = block.className;
+    el.textContent = block.text;
+    typedContainer.appendChild(el);
+  });
+  isTypingDone = true;
+  const skipBtn = document.getElementById("skip-btn");
+  if (skipBtn) skipBtn.style.display = "none";
+}
+
+function startTypewriter() {
+  clearTypingTimers();
+  typedContainer.innerHTML = "";
+  isTypingDone = false;
+  const skipBtn = document.getElementById("skip-btn");
+  if (skipBtn) skipBtn.style.display = "inline-block";
+
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+
+  let blockIndex = 0;
+  let charIndex = 0;
+  let currentEl = null;
+
+  function step() {
+    if (blockIndex >= letterBlocks.length) {
+      cursor.remove();
+      isTypingDone = true;
+      if (skipBtn) skipBtn.style.display = "none";
+      return;
+    }
+
+    const block = letterBlocks[blockIndex];
+    if (!currentEl) {
+      currentEl = document.createElement(block.tag);
+      if (block.className) currentEl.className = block.className;
+      typedContainer.appendChild(currentEl);
+    }
+
+    charIndex = Math.min(block.text.length, charIndex + 1);
+    currentEl.textContent = block.text.slice(0, charIndex);
+    currentEl.appendChild(cursor);
+
+    if (charIndex >= block.text.length) {
+      blockIndex++;
+      charIndex = 0;
+      currentEl = null;
+      typingTimers.push(setTimeout(step, 260));
+    } else {
+      const ch = block.text[charIndex - 1];
+      const delay = ch === "." || ch === "…" ? 95 : ch === "," || ch === ":" ? 55 : 28;
+      typingTimers.push(setTimeout(step, delay));
+    }
+  }
+
+  step();
+}
+
+function skipTyping() {
+  if (!isTypingDone) renderFullLetter();
+}
+
+// --- BACKGROUND MUSIC WITHOUT MP3 (WEB AUDIO API) ---
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteStep = 0;
+
+const melody = [
+  261.63, 329.63, 392.00, 523.25, 392.00, 329.63,
+  220.00, 261.63, 329.63, 440.00, 329.63, 261.63,
+  174.61, 220.00, 261.63, 349.23, 261.63, 220.00,
+  196.00, 246.94, 293.66, 392.00, 293.66, 246.94
+];
+
+function playSoftNote(freq) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, now);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.05, now + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 1.25);
+}
+
+function startMusic() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  if (!audioCtx) audioCtx = new AudioContext();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (musicPlaying) return;
+
+  musicPlaying = true;
+  const musicBtn = document.getElementById("music-btn");
+  if (musicBtn) musicBtn.textContent = "♪ PAUSE";
+
+  playSoftNote(melody[noteStep % melody.length]);
+  noteStep++;
+  musicTimer = setInterval(() => {
+    playSoftNote(melody[noteStep % melody.length]);
+    noteStep++;
+  }, 550);
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  clearInterval(musicTimer);
+  musicTimer = null;
+  const musicBtn = document.getElementById("music-btn");
+  if (musicBtn) musicBtn.textContent = "♪ PLAY";
+}
+
+function toggleMusic() {
+  if (musicPlaying) stopMusic();
+  else startMusic();
+}
+
+// --- FIREWORKS (LIGHTWEIGHT CANVAS) ---
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let rockets = [];
+let viewW = window.innerWidth;
+let viewH = window.innerHeight;
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  viewW = window.innerWidth;
+  viewH = window.innerHeight;
+  canvas.width = Math.floor(viewW * dpr);
+  canvas.height = Math.floor(viewH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+const palette = [
+  "#ffd6a5", "#ff9ebb", "#e7b69b", "#ff5c8a", "#fff3d6", "#f4a261"
+];
+
+class Rocket {
+  constructor(targetX) {
+    this.x = Math.random() * viewW * 0.8 + viewW * 0.1;
+    this.y = viewH + 10;
+    this.targetX = targetX ?? (Math.random() * viewW * 0.7 + viewW * 0.15);
+    this.targetY = Math.random() * viewH * 0.36 + viewH * 0.08;
+    this.speed = 5.2 + Math.random() * 1.6;
+    const angle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
+    this.vx = Math.cos(angle) * this.speed;
+    this.vy = Math.sin(angle) * this.speed;
+    this.color = palette[Math.floor(Math.random() * palette.length)];
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.04;
+    if (this.y <= this.targetY || this.vy >= 0) {
+      explode(this.x, this.y, this.color);
+      return false;
+    }
+    return true;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+class Particle {
+  constructor(x, y, color) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 3.6 + 0.9;
+    this.x = x;
+    this.y = y;
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
+    this.alpha = 1;
+    this.decay = 0.015 + Math.random() * 0.014;
+    this.gravity = 0.06;
+    this.friction = 0.985;
+    this.color = color;
+    this.size = Math.random() * 2.2 + 1;
+  }
+  update() {
+    this.vx *= this.friction;
+    this.vy = this.vy * this.friction + this.gravity;
+    this.x += this.vx;
+    this.y += this.vy;
+    this.alpha -= this.decay;
+    return this.alpha > 0;
+  }
+  draw() {
+    ctx.globalAlpha = Math.max(0, this.alpha);
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+function explode(x, y, baseColor) {
+  if (particles.length > 420) return;
+  const count = 36 + Math.floor(Math.random() * 20);
+  for (let i = 0; i < count; i++) {
+    const color = Math.random() < 0.75
+      ? baseColor
+      : palette[Math.floor(Math.random() * palette.length)];
+    particles.push(new Particle(x, y, color));
+  }
+}
+
+function launchSalvo(count = 5) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => rockets.push(new Rocket()), i * 240);
+  }
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target.closest("button") || e.target.closest(".envelope")) return;
+  explode(e.clientX, e.clientY, palette[Math.floor(Math.random() * palette.length)]);
+});
+
+function animateFireworks() {
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+  ctx.fillRect(0, 0, viewW, viewH);
+  ctx.globalCompositeOperation = "lighter";
+
+  rockets = rockets.filter(r => {
+    r.draw();
+    return r.update();
+  });
+
+  particles = particles.filter(p => {
+    p.draw();
+    return p.update();
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+setTimeout(() => launchSalvo(3), 250);
+setInterval(() => {
+  if (!document.hidden && rockets.length < 2) rockets.push(new Rocket());
+}, 2000);
+
+// --- ENVELOPE, WISH & PETALS ---
+let opened = false;
+let petalsStarted = false;
+let petalCount = 0;
+
+function openLetter() {
+  if (opened) return;
+  opened = true;
+
+  const envelope = document.getElementById("envelope");
+  const instruction = document.getElementById("instruction");
+  const letter = document.getElementById("letter");
+
+  if (envelope) envelope.classList.add("open");
+  if (instruction) {
+    instruction.textContent = "HAPPY NEW YEAR 2027 · A LETTER FROM MY HEART...";
+  }
+
+  try { launchSalvo(5); } catch (e) {}
+  try { startMusic(); } catch (e) {}
+
+  setTimeout(() => {
+    if (letter) {
+      letter.classList.add("show");
+      letter.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    try {
+      startTypewriter();
+    } catch (e) {
+      renderFullLetter();
+    }
+  }, 850);
+
+  startPetals();
+}
+
+function toggleWish() {
+  const wishBox = document.getElementById("wish-box");
+  if (!wishBox) return;
+  const isOpen = wishBox.classList.toggle("show");
+  if (isOpen) {
+    launchSalvo(4);
+    wishBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+function replay() {
+  opened = false;
+  clearTypingTimers();
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+  const instruction = document.getElementById("instruction");
+  const wishBox = document.getElementById("wish-box");
+  if (envelope) envelope.classList.remove("open");
+  if (letter) letter.classList.remove("show");
+  if (wishBox) wishBox.classList.remove("show");
+  if (instruction) instruction.textContent = "TAP THE ENVELOPE TO OPEN YOUR LETTER";
+  typedContainer.innerHTML = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startPetals() {
+  if (petalsStarted) return;
+  petalsStarted = true;
+
+  setInterval(() => {
+    if (document.hidden || petalCount > 18) return;
+    petalCount++;
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = Math.random() > 0.25 ? "♥" : "✦";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (10 + Math.random() * 14) + "px";
+    const dur = 5 + Math.random() * 4;
+    petal.style.animationDuration = dur + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => {
+      petal.remove();
+      petalCount--;
+    }, dur * 1000 + 100);
+  }, 1100);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const envelope = document.getElementById("envelope");
+  const wishBtn = document.getElementById("wish-btn");
+  const fireworksBtn = document.getElementById("fireworks-btn");
+  const skipBtn = document.getElementById("skip-btn");
+  const replayBtn = document.getElementById("replay-btn");
+  const musicBtn = document.getElementById("music-btn");
+
+  if (envelope) {
+    envelope.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openLetter();
+    });
+  }
+  if (wishBtn) wishBtn.addEventListener("click", toggleWish);
+  if (fireworksBtn) fireworksBtn.addEventListener("click", () => launchSalvo(5));
+  if (skipBtn) skipBtn.addEventListener("click", skipTyping);
+  if (replayBtn) replayBtn.addEventListener("click", replay);
+  if (musicBtn) musicBtn.addEventListener("click", toggleMusic);
+});
+</script>
+
+</body>
+</html>
